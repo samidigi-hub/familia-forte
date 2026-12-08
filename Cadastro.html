@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Família Forte — Cadastro</title>
+<meta name="description" content="Cadastro de aniversários da família: calendário, relatórios e avisos automáticos.">
+<meta name="theme-color" content="#7CC4F0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Família Forte">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Paleta: branco sofisticado + AZUL CLARO; textos em preto azulado */
+    --ouro:#1F78B4;      /* azul para títulos, rótulos e bordas de destaque (legível no branco) */
+    --ouro-claro:#185F8F;
+    --ouro-vivo:#7CC4F0; /* azul claro principal */
+    --preto:#FFFFFF;     /* fundo da página */
+    --preto2:#FFFFFF;    /* cartões */
+    --preto3:#F4F9FD;    /* itens internos */
+    --linha:#DCEBF6;     /* bordas finas */
+    --creme:#FFFFFF;     /* campos de digitação */
+    --texto:#14212B;     /* texto principal */
+    --tinta:#0C2233;     /* texto sobre azul */
+    --erro:#D14343; --ok:#1F9D63; --suave:#6A8296;
+    --grad:linear-gradient(135deg,#D7EFFF 0%,#9FD5F7 45%,#6BB8EA 100%);
+    --grad-texto:linear-gradient(135deg,#5AB0E6 0%,#1F78B4 55%,#16557F 100%);
+    --sombra:0 1px 2px rgba(12,34,51,.04),0 14px 34px rgba(31,120,180,.09);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{-webkit-font-smoothing:antialiased;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--preto);color:var(--texto);min-height:100vh;
+       background-image:radial-gradient(circle at 50% -10%,rgba(124,196,240,.09),transparent 40%);background-attachment:fixed}
+  .wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+  header{text-align:center;padding:22px 10px 18px;border-bottom:3px double var(--ouro-vivo);margin-bottom:18px}
+  .selo{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;background:var(--grad);display:grid;place-items:center;
+        box-shadow:0 0 0 3px var(--preto),0 0 0 5px var(--ouro-vivo),0 8px 20px rgba(31,120,180,.25);font-size:26px}
+  h1{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(26px,7vw,40px);letter-spacing:.06em;
+     background:var(--grad-texto);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--suave);letter-spacing:.22em;font-weight:600;font-size:12px;text-transform:uppercase;margin-top:4px}
+  .demo{background:var(--grad);color:var(--tinta);text-align:center;font-weight:700;font-size:13px;padding:8px;border-radius:8px;margin-bottom:14px}
+
+  nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:16px;position:sticky;top:0;z-index:5;background:var(--preto);padding:6px 0}
+  nav button{background:var(--preto2);color:var(--ouro);border:1px solid var(--linha);padding:12px 6px;border-radius:10px;font:600 14px 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer}
+  nav button.ativa{background:var(--grad);color:var(--tinta);border-color:transparent}
+  .aba{display:none}.aba.ativa{display:block;animation:surge .25s ease}
+  @keyframes surge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .card{background:var(--preto2);border:1px solid var(--linha);border-radius:16px;box-shadow:var(--sombra);padding:20px;margin-bottom:14px}
+  .card h2{font-family:'Sora',sans-serif;color:var(--ouro);font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--linha)}
+  .card p.intro{color:var(--texto);font-size:14px;line-height:1.6;margin-bottom:14px}
+
+  .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .full{grid-column:1/-1}
+  label{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ouro);margin-bottom:6px}
+  label i{color:var(--erro);font-style:normal}
+  input,select{width:100%;background:var(--creme);color:var(--tinta);border:2px solid var(--linha);border-radius:10px;
+               padding:12px 14px;font:500 16px 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;outline:none;transition:.2s;appearance:none;-webkit-appearance:none}
+  select{background-image:linear-gradient(45deg,transparent 50%,#1F78B4 50%),linear-gradient(135deg,#1F78B4 50%,transparent 50%);
+         background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+  input:focus,select:focus{border-color:var(--ouro);box-shadow:0 0 0 4px rgba(124,196,240,.25)}
+  input.invalido{border-color:var(--erro)}
+  input:disabled,select:disabled{opacity:.6}
+  .dica{font-size:12px;margin-top:6px;color:var(--suave);min-height:16px;line-height:1.5}
+  .dica.ok{color:var(--ouro-claro)}.dica.erro{color:var(--erro)}
+  .pais{display:none;grid-column:1/-1;background:rgba(124,196,240,.07);border:1px dashed var(--ouro);border-radius:12px;padding:14px}
+  .pais.show{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .pais .titulo{grid-column:1/-1;font-size:13px;color:var(--ouro)}
+
+  .confirma{display:flex;gap:12px;align-items:flex-start;background:var(--preto3);border:1px solid var(--ouro);border-radius:12px;padding:14px;margin-top:16px;cursor:pointer;color:var(--texto);font-size:14px;line-height:1.5;text-transform:none;letter-spacing:0;font-weight:500}
+  .confirma input{width:24px;height:24px;flex:none;accent-color:var(--ouro);appearance:auto;-webkit-appearance:checkbox;margin-top:1px}
+  .confirma small{display:none;margin-top:4px;color:var(--ouro);font-size:12px}
+  .filhos-check{border-style:dashed}
+  .filhos-check.marcada{background:rgba(124,196,240,.12);border-style:solid}
+  .filhos-check.marcada small{display:block}
+
+  .btn{background:var(--grad);color:var(--tinta);border:none;padding:14px 22px;border-radius:10px;font:700 15px 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer;transition:.2s}
+  .btn:hover{filter:brightness(1.08)}
+  .btn:disabled{opacity:.5;cursor:wait}
+  .btn.sec{background:transparent;color:var(--ouro);border:1px solid var(--ouro)}
+  .btn.cheio{width:100%}
+  .botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+  .resultado{display:none;margin-top:16px;padding:16px;border-radius:12px;font-weight:700;font-size:16px;text-align:center;line-height:1.5}
+  .resultado.show{display:block;animation:surge .3s ease}
+  .resultado.sucesso{background:rgba(70,179,90,.15);border:2px solid var(--ok);color:#17734A}
+  .resultado.falha{background:rgba(229,72,77,.12);border:2px solid var(--erro);color:#9B2C2C}
+  .resultado small{display:block;font-weight:500;font-size:13px;margin-top:4px}
+
+  .aviso{background:rgba(124,196,240,.12);border-left:4px solid var(--ouro);border-radius:8px;padding:12px 14px;color:var(--texto);font-size:14px;line-height:1.6;margin-bottom:14px}
+  .numeros{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+  .numeros label{margin:0}
+  .numeros input{display:none}
+  .numeros span{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;border:1px solid var(--ouro);color:var(--ouro);
+                font:700 18px 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer;transition:.15s;letter-spacing:0}
+  .numeros input:checked + span{background:var(--grad);color:var(--tinta);border-color:transparent;transform:scale(1.05)}
+  .filho{background:var(--preto3);border:1px solid var(--linha);border-radius:14px;padding:16px;margin-bottom:12px}
+  .filho h3{color:var(--ouro);font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .filho.maior{border-color:var(--erro)}
+  .alerta-maior{display:none;grid-column:1/-1;background:rgba(229,72,77,.12);border:1px solid var(--erro);color:#9B2C2C;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
+  .filho.maior .alerta-maior{display:block}
+  .idade-ok{font-size:12px;color:var(--ok);font-weight:600}
+
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  .stat{background:var(--preto2);border:1px solid var(--linha);border-radius:14px;box-shadow:var(--sombra);padding:14px}
+  .stat b{display:block;font-family:'Sora',sans-serif;font-size:30px;color:var(--ouro);line-height:1.1}
+  .stat span{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--suave)}
+  .stat.dest{background:var(--grad);border:none}.stat.dest b,.stat.dest span{color:var(--tinta)}
+  .lista{display:grid;gap:8px}
+  .item{display:flex;align-items:center;gap:12px;background:var(--preto3);border:1px solid var(--linha);border-radius:12px;padding:10px 12px}
+  .item.hoje{border-color:var(--ouro);background:linear-gradient(90deg,rgba(124,196,240,.25),var(--preto3))}
+  .data{min-width:56px;text-align:center;border:1px solid var(--ouro);border-radius:10px;padding:5px 4px;color:var(--ouro)}
+  .data b{display:block;font-family:'Sora',sans-serif;font-size:20px;line-height:1}
+  .data small{font-size:10px;letter-spacing:1px}
+  .info{flex:1;min-width:0}
+  .info strong{display:block;color:var(--texto);font-size:15px}
+  .info span{font-size:12px;color:var(--suave)}
+  .chip{background:var(--grad);color:var(--tinta);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+  .vazio{text-align:center;padding:24px;color:var(--suave)}
+
+  .filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .filtros button{background:var(--preto3);color:var(--ouro);border:1px solid var(--linha);border-radius:20px;padding:8px 14px;font:600 13px 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer}
+  .filtros button.ativo{background:var(--grad);color:var(--tinta);border-color:transparent}
+  .legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--texto);margin-bottom:12px}
+  .calendario{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .mes{background:var(--preto3);border:1px solid var(--linha);border-radius:14px;padding:12px;min-height:110px}
+  .mes{cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .mes:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,120,180,.15)}
+  .mes.atual{border-color:var(--ouro);box-shadow:0 0 0 1px var(--ouro)}
+  .mes h4{font-family:'Sora',sans-serif;color:var(--ouro);font-size:14px;letter-spacing:1px;margin-bottom:8px;display:flex;justify-content:space-between}
+  .mes h4 small{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:11px;color:var(--suave)}
+  .pessoa{display:flex;gap:8px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px dashed #E3EEF6;color:var(--texto)}
+  .pessoa:last-child{border-bottom:none}
+  .pessoa b{min-width:24px;color:var(--ouro);font-size:13px}
+  .pessoa.passou{opacity:.55}
+  .pessoa.passou span::after{content:' ✔';color:var(--ok)}
+  .pessoa.hoje{color:var(--ouro);font-weight:700}
+  .pessoa.hoje span::after{content:' 🎂'}
+  .mes .nada{font-size:12px;color:#9DB8CC}
+
+  .invalido-card{text-align:center;padding:34px 20px}
+  .invalido-card .ico{font-size:46px;margin-bottom:10px}
+  .invalido-card p{color:var(--texto);line-height:1.6}
+
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(160px);background:var(--preto2);color:var(--texto);
+         border:1px solid var(--ouro);padding:14px 20px;border-radius:12px;max-width:92%;font-size:14px;transition:.3s;z-index:50;box-shadow:0 10px 30px rgba(31,120,180,.25)}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+  #toast.erro{border-color:var(--erro)}
+  .carregando{text-align:center;padding:40px;color:var(--suave)}
+  footer{text-align:center;margin-top:26px;padding-top:16px;border-top:1px solid var(--linha);font-size:12px;color:var(--suave);line-height:1.7}
+  footer b{color:var(--ouro)}
+  .link-admin{display:inline-block;margin-top:10px;font-size:12px;color:var(--suave);text-decoration:none;border:1px solid var(--linha);border-radius:20px;padding:6px 14px}
+  .link-admin:hover{background:var(--marinho,#0B2A4A);color:#fff;border-color:var(--marinho,#0B2A4A)}
+
+  .seletor-ano{display:flex;align-items:center;gap:10px;margin:-4px 0 14px}
+  .seletor-ano label{margin:0}
+  .seletor-ano select{width:auto;min-width:120px;font-weight:700;padding:8px 36px 8px 12px}
+  .ano-nav{background:transparent;border:1px solid var(--ouro);color:var(--ouro);border-radius:8px;width:38px;height:38px;font:700 18px 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer}
+  .ano-nav:disabled{opacity:.3;cursor:default}
+  .pessoa small{color:var(--suave);font-size:11px;margin-left:auto}
+  /* Relatórios */
+  .rel-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .barras{display:grid;gap:8px}
+  .barra{display:grid;grid-template-columns:120px 1fr 34px;gap:8px;align-items:center;font-size:13px;color:var(--texto)}
+  .barra .trilho{background:var(--preto3);border:1px solid var(--linha);border-radius:20px;height:16px;overflow:hidden}
+  .barra .cheia{height:100%;background:var(--grad);border-radius:20px;min-width:2px;transition:width .6s ease}
+  .barra.atual span:first-child{font-weight:700;color:var(--ouro)}
+  .barra b{text-align:right;color:var(--ouro)}
+  .colunas{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:170px;padding-top:10px}
+  .coluna{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--suave)}
+  .coluna .pilar{width:100%;max-width:30px;background:var(--grad);border-radius:6px 6px 2px 2px;min-height:3px}
+  .coluna.atual{color:var(--ouro);font-weight:700}
+  .coluna.atual .pilar{box-shadow:0 0 0 2px var(--ouro)}
+  .coluna b{color:var(--texto);font-size:12px;margin-bottom:3px}
+  @media print{
+    nav,header .sub,footer,#avisoDemo,.no-print,#toast{display:none !important}
+    .aba{display:none !important} #aba-relatorios{display:block !important}
+    body{background:#fff !important} .card{box-shadow:none !important;break-inside:avoid}
+  }
+  @media(max-width:700px){ .calendario{grid-template-columns:repeat(2,1fr)} .rel-grade{grid-template-columns:1fr} }
+  @media(max-width:640px){ nav{grid-template-columns:repeat(3,1fr)} nav button{font-size:12.5px;padding:11px 4px} }
+  @media(max-width:420px){ nav{grid-template-columns:repeat(3,1fr)} .barra{grid-template-columns:96px 1fr 30px} }
+  @media(max-width:560px){
+    .grade,.pais.show{grid-template-columns:1fr}
+    .calendario{grid-template-columns:1fr}
+    nav button{font-size:13px}
+  }
+
+  /* ===== Botões: azul claro → AZUL MARINHO ao passar o mouse, tocar ou clicar ===== */
+  :root{ --marinho:#0B2A4A; --marinho-escuro:#071C33; }
+  .btn,nav button,.filtros button,.numeros span,.ano-nav{transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .15s ease}
+  .btn:hover,.btn:focus-visible,.btn.sec:hover,.btn.sec:focus-visible,
+  nav button:hover,nav button:focus-visible,
+  .filtros button:hover,.filtros button:focus-visible,
+  .numeros label:hover span,.ano-nav:not(:disabled):hover{
+    background:var(--marinho) !important;color:#FFFFFF !important;border-color:var(--marinho) !important;
+    box-shadow:0 8px 20px rgba(11,42,74,.25);filter:none;outline:none}
+  .btn:active,.btn.sec:active,nav button:active,.filtros button:active,.numeros label:active span,.ano-nav:not(:disabled):active{
+    background:var(--marinho-escuro) !important;color:#FFFFFF !important;border-color:var(--marinho-escuro) !important;transform:translateY(1px) scale(.98)}
+  /* selecionado (aba aberta, filtro ativo, número escolhido) fica azul marinho */
+  nav button.ativa,.filtros button.ativo,.numeros input:checked + span{
+    background:var(--marinho) !important;color:#FFFFFF !important;border-color:var(--marinho) !important}
+  .btn.perigo:hover,.btn.perigo:focus-visible{background:var(--erro) !important;color:#fff !important;border-color:var(--erro) !important}
+  .btn.zap:hover,.btn.zap:focus-visible{background:#128C4A !important;color:#fff !important;border-color:#128C4A !important}
+  .btn:disabled,.btn:disabled:hover{background:var(--grad) !important;color:var(--tinta) !important;box-shadow:none;transform:none;opacity:.5}
+
+  /* ===== Barra "Instalar app Família Forte" ===== */
+  #instalar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;max-width:560px;margin:0 auto;
+            background:#fff;border:1px solid var(--linha);border-radius:18px;padding:14px;box-shadow:0 18px 40px rgba(11,42,74,.22)}
+  #instalar.mostra{display:block;animation:surge .35s ease}
+  #instalar .linha{display:flex;align-items:center;gap:12px}
+  #instalar .linha img{width:46px;height:46px;border-radius:12px;flex:none}
+  #instalar .linha strong{display:block;font-size:15px;color:var(--texto)}
+  #instalar .linha span{font-size:13px;color:var(--suave);line-height:1.4}
+  #instalar .passos{margin-top:10px;font-size:14px;line-height:1.6;background:var(--preto3);border-radius:12px;padding:10px 12px;color:var(--texto)}
+  #instalar .botoes{margin-top:12px}
+  #instalar .btn{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="selo">👑</div>
+    <h1>FAMÍLIA FORTE</h1>
+    <div class="sub">Cadastro de Aniversários da Família</div>
+  </header>
+
+  <div id="avisoDemo" class="demo" style="display:none">Modo demonstração — no link real, os dados vão para a planilha da família.</div>
+  <div id="carregando" class="carregando">Carregando…</div>
+
+  <!-- LINK INVÁLIDO -->
+  <div id="telaInvalida" class="card invalido-card" style="display:none">
+    <div class="ico">🔒</div>
+    <h2 style="border:none">Link indisponível</h2>
+    <p id="msgInvalida"></p>
+  </div>
+
+  <div id="app" style="display:none">
+    <nav>
+      <button class="ativa" data-aba="cadastro">📝 Cadastro</button>
+      <button data-aba="meu">✏️ Meu cadastro</button>
+      <button data-aba="painel">📊 Painel</button>
+      <button data-aba="calendario">📅 Calendário</button>
+      <button data-aba="relatorios">📋 Relatórios</button>
+    </nav>
+
+    <!-- ========== CADASTRO ========== -->
+    <div class="aba ativa" id="aba-cadastro">
+
+      <div class="card" id="boxTelegram" style="display:none"></div>
+
+      <div class="card" id="cadFechado" style="display:none;text-align:center">
+        <div style="font-size:42px">🔒</div>
+        <h2 style="border:none">Cadastro fechado no momento</h2>
+        <p class="intro" id="msgFechado"></p>
+        <p class="intro">Você ainda pode ver o <b>Painel</b>, o <b>Calendário</b> e os <b>Relatórios</b> da família.</p>
+        <div class="botoes" style="justify-content:center"><button class="btn" onclick="abrirAba('calendario')">📅 Ver calendário</button></div>
+      </div>
+
+      <div class="card" id="falhaPainel" style="display:none;text-align:center">
+        <div style="font-size:40px">📡</div>
+        <h2 style="border:none">Não consegui falar com o sistema agora</h2>
+        <p class="intro" id="msgFalha"></p>
+        <div class="botoes" style="justify-content:center"><button class="btn" onclick="location.reload()">🔄 Tentar de novo</button></div>
+      </div>
+
+      <!-- Etapa 1: dados da pessoa -->
+      <div class="card" id="etapa1">
+        <h2>Seu Cadastro</h2>
+        <p class="intro">Preencha seus dados para que toda a família seja avisada do seu aniversário — e você do aniversário de todos. 🎉</p>
+        <form id="form" autocomplete="off" novalidate>
+          <div class="grade">
+            <div class="full">
+              <label for="fNome">Nome completo <i>*</i></label>
+              <input id="fNome" class="nome-auto" placeholder="Ex.: Maria da Silva e Souza" maxlength="120" autocapitalize="words">
+            </div>
+            <div>
+              <label for="fNasc">Data de nascimento <i>*</i></label>
+              <input id="fNasc" class="data-auto" placeholder="00/00/0000" inputmode="numeric" maxlength="10">
+              <div class="dica" id="dicaNasc"></div>
+            </div>
+            <div>
+              <label for="fEstadoCivil">Estado civil</label>
+              <select id="fEstadoCivil" class="sel-estado"></select>
+            </div>
+            <div>
+              <label for="fParentesco">Parentesco na família</label>
+              <select id="fParentesco" class="sel-parentesco"></select>
+            </div>
+            <div>
+              <label for="fLado">Lado da família</label>
+              <select id="fLado"><option value="">—</option><option>Paterno</option><option>Materno</option><option>Ambos</option></select>
+            </div>
+            <div class="pais" id="boxPais">
+              <div class="titulo">👨‍👩‍👧 Informe seus pais</div>
+              <div><label for="fPai">Pai</label><input id="fPai" class="nome-auto" placeholder="Nome do pai" maxlength="120"></div>
+              <div><label for="fMae">Mãe</label><input id="fMae" class="nome-auto" placeholder="Nome da mãe" maxlength="120"></div>
+            </div>
+            <div>
+              <label for="fCelular">Celular / WhatsApp (opcional)</label>
+              <input id="fCelular" class="cel-auto" inputmode="tel" placeholder="(00) 00000-0000" maxlength="15">
+            </div>
+            <div>
+              <label for="fEmail">E-mail <i>*</i></label>
+              <input id="fEmail" type="email" inputmode="email" placeholder="seuemail@gmail.com">
+            </div>
+            <div class="full">
+              <label for="fTelegram">Telegram — @usuário ou número do Telegram <i>*</i></label>
+              <input id="fTelegram" class="tg-user" placeholder="@seuusuario  ou  (00) 00000-0000" maxlength="40" autocapitalize="none" autocorrect="off" spellcheck="false">
+              <div class="dica" id="dicaTelegram"></div>
+            </div>
+          </div>
+
+          <label class="confirma filhos-check">
+            <input type="checkbox" id="fTemFilhos">
+            <span>👶 <b>Tenho filho(a) de 0 a 12 anos</b> e quero cadastrá-lo(a) também.
+              <small id="dicaTemFilhos">Ao salvar seus dados, vai abrir o formulário dos filhos.</small></span>
+          </label>
+
+          <label class="confirma">
+            <input type="checkbox" id="fConfirmo">
+            <span>Confirmo que meus dados estão corretos e autorizo o uso deles para os avisos de aniversário da família.</span>
+          </label>
+
+          <div class="botoes"><button type="submit" class="btn cheio" id="btnSalvar">💾 Salvar meus dados</button></div>
+          <div class="resultado" id="resultado"></div>
+        </form>
+      </div>
+
+      <!-- Etapa 2: filhos -->
+      <div class="card" id="etapa2" style="display:none">
+        <h2>Seus Filhos</h2>
+        <div class="aviso">⚠️ <b>Cadastre aqui somente crianças de 0 a 12 anos.</b><br>
+          Filhos a partir de 13 anos fazem o próprio cadastro normalmente por este mesmo link.</div>
+        <label>Quantos filhos de 0 a 12 anos você tem?</label>
+        <div class="numeros" id="numFilhos"></div>
+        <div id="boxSouPai" style="display:none;margin-bottom:14px">
+          <label for="fSou">Você é o(a)</label>
+          <select id="fSou"><option value="">Selecione…</option><option value="pai">Pai</option><option value="mae">Mãe</option><option value="resp">Responsável</option></select>
+        </div>
+        <div id="formsFilhos"></div>
+        <div class="botoes"><button class="btn cheio" id="btnFilhos" style="display:none">💾 Salvar filhos</button></div>
+        <div class="resultado" id="resultadoFilhos"></div>
+      </div>
+
+      <!-- Etapa 3: concluído -->
+      <div class="card" id="etapa3" style="display:none;text-align:center">
+        <div style="font-size:48px">🎉</div>
+        <h2 style="border:none">Cadastro concluído!</h2>
+        <p class="intro" id="msgFinal">Obrigado! Agora a família inteira vai lembrar do seu aniversário.</p>
+        <div class="botoes" style="justify-content:center">
+          <button class="btn" id="btnVerCal">📅 Ver calendário da família</button>
+          <button class="btn sec" id="btnOutro">➕ Cadastrar outra pessoa</button>
+          <button class="btn sec" id="btnCorrigir">✏️ Corrigir meus dados</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== PAINEL ========== -->
+    <!-- ========== MEU CADASTRO (editar só o próprio) ========== -->
+    <div class="aba" id="aba-meu">
+      <div class="card" id="meuBuscar">
+        <h2>✏️ Corrigir meu cadastro</h2>
+        <p class="intro">Para sua segurança, informe seus dados como estão no cadastro. Você só consegue ver e corrigir <b>o seu próprio cadastro</b>.</p>
+        <div class="grade">
+          <div class="full"><label for="mNome">Nome completo <i>*</i></label><input id="mNome" class="nome-auto" placeholder="Como está no cadastro" maxlength="120" autocapitalize="words"></div>
+          <div><label for="mNasc">Data de nascimento <i>*</i></label><input id="mNasc" class="data-auto" placeholder="00/00/0000" inputmode="numeric" maxlength="10"></div>
+          <div><label for="mContato">E-mail, celular ou Telegram do cadastro <i>*</i></label><input id="mContato" placeholder="ex.: seuemail@gmail.com" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+        </div>
+        <div class="botoes"><button class="btn cheio" id="btnBuscarMeu">🔎 Encontrar meu cadastro</button></div>
+        <div class="resultado" id="resBuscar"></div>
+      </div>
+
+      <div class="card" id="meuEditar" style="display:none">
+        <h2>Meus dados</h2>
+        <p class="intro" id="meuOla"></p>
+        <form id="formMeu" autocomplete="off" novalidate>
+          <div class="grade">
+            <div class="full"><label for="eNome">Nome completo <i>*</i></label><input id="eNome" class="nome-auto" maxlength="120" autocapitalize="words"></div>
+            <div><label for="eNasc">Data de nascimento <i>*</i></label><input id="eNasc" class="data-auto" placeholder="00/00/0000" inputmode="numeric" maxlength="10"></div>
+            <div><label for="eEstadoCivil">Estado civil</label><select id="eEstadoCivil" class="sel-estado"></select></div>
+            <div><label for="eParentesco">Parentesco na família</label><select id="eParentesco" class="sel-parentesco"></select></div>
+            <div><label for="eLado">Lado da família</label><select id="eLado"><option value="">—</option><option>Paterno</option><option>Materno</option><option>Ambos</option></select></div>
+            <div class="pais" id="eBoxPais">
+              <div class="titulo">👨‍👩‍👧 Seus pais</div>
+              <div><label for="ePai">Pai</label><input id="ePai" class="nome-auto" maxlength="120"></div>
+              <div><label for="eMae">Mãe</label><input id="eMae" class="nome-auto" maxlength="120"></div>
+            </div>
+            <div><label for="eCelular">Celular / WhatsApp (opcional)</label><input id="eCelular" class="cel-auto" inputmode="tel" placeholder="(00) 00000-0000" maxlength="15"></div>
+            <div><label for="eEmail">E-mail <i>*</i></label><input id="eEmail" type="email" inputmode="email"></div>
+            <div class="full"><label for="eTelegram">Telegram — @usuário ou número <i>*</i></label><input id="eTelegram" class="tg-user" maxlength="40" autocapitalize="none" autocorrect="off" spellcheck="false"><div class="dica" id="eDicaTg"></div></div>
+          </div>
+          <label class="confirma"><input type="checkbox" id="eConfirmo"><span>Confirmo que os dados estão corretos.</span></label>
+          <div class="botoes">
+            <button type="submit" class="btn" id="btnSalvarMeu">💾 Salvar alterações</button>
+            <button type="button" class="btn sec" id="btnSairMeu">Sair</button>
+          </div>
+          <div class="resultado" id="resMeu"></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="aba" id="aba-painel">
+      <section class="stats">
+        <div class="stat"><b id="pTotal">0</b><span>Familiares cadastrados</span></div>
+        <div class="stat dest"><b id="pProx">0</b><span id="pProxRot">Aniversários nos próximos 7 dias</span></div>
+        <div class="stat"><b id="pJa">0</b><span id="pJaRot">Já fizeram aniversário</span></div>
+        <div class="stat"><b id="pVao">0</b><span id="pVaoRot">Ainda vão fazer</span></div>
+      </section>
+      <div class="card">
+        <h2>Aniversários se Aproximando</h2>
+        <div class="lista" id="listaProx"></div>
+      </div>
+    </div>
+
+    <!-- ========== RELATÓRIOS ========== -->
+    <div class="aba" id="aba-relatorios">
+      <div class="card">
+        <h2 id="tituloRel">Relatório da Família</h2>
+        <div class="seletor-ano no-print"><label>Ano</label><select class="sel-ano"></select></div>
+        <section class="stats" id="relResumo"></section>
+        <div class="botoes no-print" style="margin-top:0"><button class="btn sec" id="btnImprimir">🖨️ Imprimir / salvar em PDF</button></div>
+      </div>
+      <div class="card">
+        <h2>Aniversários por Mês</h2>
+        <div class="colunas" id="relMeses"></div>
+      </div>
+      <div class="rel-grade">
+        <div class="card"><h2>Por Lado da Família</h2><div class="barras" id="relLado"></div></div>
+        <div class="card"><h2>Por Faixa Etária</h2><div class="barras" id="relFaixa"></div></div>
+      </div>
+      <div class="rel-grade">
+        <div class="card"><h2 id="tituloMesAtual">Aniversariantes do Mês</h2><div class="lista" id="relMesAtual"></div></div>
+        <div class="card"><h2 id="tituloMesSeg">Próximo Mês</h2><div class="lista" id="relMesSeg"></div></div>
+      </div>
+      <div class="card"><h2>Estado Civil</h2><div class="barras" id="relEstado"></div></div>
+    </div>
+
+    <!-- ========== CALENDÁRIO ========== -->
+    <div class="aba" id="aba-calendario">
+      <div class="card">
+        <h2 id="tituloCal">Calendário da Família</h2>
+        <div class="seletor-ano no-print"><label>Ano</label><select class="sel-ano"></select></div>
+        <p class="dica" id="notaAno"></p>
+        <div class="filtros" id="filtros">
+          <button class="ativo" data-f="todos">Todos</button>
+          <button data-f="passou">✔ Já fizeram</button>
+          <button data-f="vai">🎈 Ainda vão fazer</button>
+        </div>
+        <div class="legenda"><span>✔ já fez aniversário</span><span>🎂 hoje</span><span style="color:var(--ouro)">■ mês atual</span></div>
+        <div class="calendario" id="calendario"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <b>Sistema Família Forte</b> — família unida não esquece nenhum aniversário.<br>
+    Desenvolvido por <b>SAMIDIGI</b> · WhatsApp +55 (97) 98101-4086<br>
+    <a id="linkAdmin" class="link-admin" href="#" target="_blank" rel="noopener">🔒 Gerenciador (administrador)</a>
+  </footer>
+</div>
+<div id="toast"></div>
+<div id="instalar" role="dialog" aria-label="Instalar app">
+  <div class="linha">
+    <img src="icones/icone-192.png" alt="">
+    <div><strong>Instalar app Família Forte</strong><span id="instTexto">Abra direto da tela do celular, como um aplicativo.</span></div>
+  </div>
+  <div id="instPassos"></div>
+  <div class="botoes">
+    <button class="btn" id="btnInstalar">📲 Instalar</button>
+    <button class="btn sec" id="btnFecharInst">Agora não</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     ÚNICA CONFIGURAÇÃO DO CADASTRO:
+     cole aqui o link do sistema (Apps Script → Implantar →
+     Gerenciar implantações → URL do App da Web, termina em /exec)
+     ============================================================ -->
+<script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycbzKDXpJV12px1seH5QWgAWIhoqN7R20fGzi2Kn7oBfqLomY_QwbGtIYdlS8DvunbJeL/exec';
+</script>
+
+<script>
+/* ================== UTILITÁRIOS ================== */
+const $ = id => document.getElementById(id);
+const MESES = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+const SEMANA = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const PREPOSICOES = ['de','da','do','das','dos','e'];
+const PARENTESCOS = ['Pai','Mãe','Filho(a)','Irmão(ã)','Avô','Avó','Bisavô','Bisavó','Neto(a)','Bisneto(a)','Tio(a)','Sobrinho(a)',
+                     'Primo(a)','Cônjuge','Sogro(a)','Cunhado(a)','Genro','Nora','Padrasto','Madrasta','Enteado(a)','Padrinho/Madrinha','Afilhado(a)','Outro'];
+const COM_PAIS = ['Filho(a)','Sobrinho(a)','Neto(a)'];
+const ESTADOS = ['Solteiro(a)','Casado(a)','União estável','Separado(a)','Divorciado(a)','Viúvo(a)'];
+let codigo = '', dadosAno = null, painel = null, chave = null, meuNome = '', filtro = 'todos';
+
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function formatarNome(v){
+  return String(v||'').replace(/[^A-Za-zÀ-ÖØ-öø-ÿ\s'-]/g,'').replace(/^\s+/,'').replace(/\s{2,}/g,' ')
+    .toLocaleLowerCase('pt-BR').split(' ')
+    .map((w,i) => (i>0 && PREPOSICOES.includes(w)) ? w : w.split('-').map(x => x.charAt(0).toLocaleUpperCase('pt-BR') + x.slice(1)).join('-'))
+    .join(' ');
+}
+function mascaraData(v){ const d=v.replace(/\D/g,'').slice(0,8); return d.length>4 ? d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4) : d.length>2 ? d.slice(0,2)+'/'+d.slice(2) : d; }
+function mascaraCel(v){
+  const d=v.replace(/\D/g,'').slice(0,11);
+  if (d.length>10) return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);
+  if (d.length>6) return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);
+  if (d.length>2) return '('+d.slice(0,2)+') '+d.slice(2);
+  return d.length ? '('+d : '';
+}
+function parseData(s){
+  const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s||''); if(!m) return null;
+  const d=+m[1], mo=+m[2], a=+m[3], dt=new Date(a,mo-1,d);
+  return (dt.getFullYear()===a && dt.getMonth()===mo-1 && dt.getDate()===d) ? {d, m:mo, a} : null;
+}
+const bissexto = a => (a%4===0 && a%100!==0) || a%400===0;
+function hoje(){ const h=new Date(); return new Date(h.getFullYear(),h.getMonth(),h.getDate()); }
+function noAno(n,a){ return new Date(a,n.m-1,(n.m===2&&n.d===29&&!bissexto(a))?28:n.d); }
+function proximo(n){ const h=hoje(); let dt=noAno(n,h.getFullYear()); if(dt<h) dt=noAno(n,h.getFullYear()+1); return {data:dt, dias:Math.round((dt-h)/864e5), idade:dt.getFullYear()-n.a}; }
+function idade(n){ const h=hoje(); return h.getFullYear()-n.a-(noAno(n,h.getFullYear())>h?1:0); }
+const fmt = d => String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+function toast(msg, erro){ const t=$('toast'); t.textContent=msg; t.className='show'+(erro?' erro':''); clearTimeout(t._t); t._t=setTimeout(()=>t.className=erro?'erro':'',5000); }
+function msgErro(e){ return String((e && e.message) || e).replace(/^(Error|Exception|Erro):\s*/,''); }
+/** Botão "ocupado": mostra ⏳ Aguarde… enquanto envia e volta ao normal depois. */
+function ocupar(btn, sim){
+  if (!btn) return;
+  if (sim){ if (!btn.dataset.rotulo) btn.dataset.rotulo = btn.innerHTML; btn.innerHTML = '⏳ Aguarde…'; btn.disabled = true; }
+  else { if (btn.dataset.rotulo) btn.innerHTML = btn.dataset.rotulo; delete btn.dataset.rotulo; btn.disabled = false; }
+}
+window.addEventListener('error', ev => toast('⚠️ Erro na página: ' + (ev.message || 'desconhecido') + '. Recarregue e tente de novo.', true));
+window.addEventListener('unhandledrejection', ev => toast('⚠️ ' + msgErro(ev.reason), true));
+
+/** Verifica uma data: retorna {ok, n, idade, msg} */
+function checarData(v){
+  if (v.length<10) return {ok:false, msg:''};
+  const n=parseData(v);
+  if (!n || n.a<1900) return {ok:false, msg:'Data inválida.'};
+  if (new Date(n.a,n.m-1,n.d)>hoje()) return {ok:false, msg:'A data não pode estar no futuro.'};
+  return {ok:true, n, idade:idade(n)};
+}
+
+/* Selects e máscaras automáticas */
+function prepararCampos(raiz){
+  raiz.querySelectorAll('.sel-parentesco').forEach(s => s.innerHTML='<option value="">Selecione…</option>'+PARENTESCOS.map(p=>`<option>${p}</option>`).join(''));
+  raiz.querySelectorAll('.sel-estado').forEach(s => s.innerHTML='<option value="">Selecione…</option>'+ESTADOS.map(p=>`<option>${p}</option>`).join(''));
+  raiz.querySelectorAll('.nome-auto').forEach(el => {
+    el.addEventListener('input', () => { const pos=el.selectionStart, antes=el.value.length; el.value=formatarNome(el.value);
+      const p=Math.max(0,pos+el.value.length-antes); try{ el.setSelectionRange(p,p); }catch(_){} el.classList.remove('invalido'); });
+    el.addEventListener('blur', () => el.value=formatarNome(el.value).trim());
+  });
+  raiz.querySelectorAll('.data-auto').forEach(el => el.addEventListener('input', () => el.value=mascaraData(el.value)));
+  raiz.querySelectorAll('.cel-auto').forEach(el => el.addEventListener('input', () => el.value=mascaraCel(el.value)));
+  raiz.querySelectorAll('.tg-user').forEach(el => el.addEventListener('input', () => {
+    let v=el.value.replace(/\s+/g,' ').replace(/^\s/,'');
+    if (/[A-Za-z_]/.test(v)) v='@'+v.replace(/[^A-Za-z0-9_]/g,'');   // é @usuário
+    el.value=v.slice(0,40); el.classList.remove('invalido');
+  }));
+}
+prepararCampos(document);
+
+/* ================== SERVIDOR ================== */
+/* Este mesmo Cadastro.html funciona em DOIS lugares, sem nenhum passo extra para o usuário:
+   • dentro do Google (link …/exec?c=CODIGO) → fala com o back-end pelo google.script.run
+   • no SITE do GitHub (…github.io/familia-forte/?c=CODIGO) → fala com o back-end pela internet (API_URL) */
+const NO_GOOGLE = typeof google !== 'undefined' && !!(google.script && google.script.run);
+const DEMO = !NO_GOOGLE && (location.protocol === 'file:' || !/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL) ||
+             new URLSearchParams(location.search).has('demo'));
+const ACOES = {
+  obterPainelPublico: (c, ano) => ({ acao: 'painel', c, ano }),
+  cadastrarPublico:   (c, dados) => ({ acao: 'cadastrar', c, dados }),
+  cadastrarFilhos:    (c, chave, filhos) => ({ acao: 'filhos', c, chave, filhos }),
+  statusTelegram:     (chave) => ({ acao: 'statusTelegram', chave }),
+  buscarMeuCadastro:  (c, dados) => ({ acao: 'meuCadastro', c, dados }),
+  atualizarMeuCadastro: (chave, dados) => ({ acao: 'atualizarMeu', chave, dados })
+};
+async function api(fn, ...args){
+  if (DEMO) return apiDemo(fn, ...args);
+  if (NO_GOOGLE) return new Promise((ok, falha) => google.script.run.withSuccessHandler(ok).withFailureHandler(falha)[fn](...args));
+  const corpo = JSON.stringify(ACOES[fn](...args));
+  let falhaRede = null;
+  for (let tentativa = 0; tentativa < 2; tentativa++) {
+    let r;
+    try {
+      r = await fetch(API_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: corpo, redirect:'follow' });
+    } catch (e) {
+      falhaRede = new Error('Sem conexão com o sistema da família. Verifique a internet e tente de novo.');
+      await new Promise(ok => setTimeout(ok, 1200));
+      continue;
+    }
+    let j;
+    try { j = await r.json(); }
+    catch (e) { throw new Error('O sistema não respondeu corretamente. Avise quem organiza a família (implantação precisa estar como "Qualquer pessoa").'); }
+    if (!j.ok) throw new Error(j.erro || 'Erro no sistema.');
+    return j.dados;
+  }
+  throw falhaRede;
+}
+function apiDemo(fn, ...args){
+  if (DEMO) return new Promise((ok,falha)=>setTimeout(()=>{ try{ ok(Mock[fn](...args)); }catch(e){ falha(e); } },300));
+  return new Promise((ok,falha)=>setTimeout(()=>{ try{ ok(Mock[fn](...args)); }catch(e){ falha(e); } },300));
+}
+function linkInvalido(e){
+  const m=msgErro(e); if (!m.includes('LINK_INVALIDO|')) return false;
+  $('msgInvalida').textContent=m.split('LINK_INVALIDO|')[1]; $('app').style.display='none'; $('telaInvalida').style.display='block';
+  return true;
+}
+
+/* ================== ABAS ================== */
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => abrirAba(b.dataset.aba));
+function abrirAba(nome){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('ativa', b.dataset.aba===nome));
+  document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativa', a.id==='aba-'+nome));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ================== PAINEL E CALENDÁRIO ================== */
+async function carregarPainel(){
+  try { painel = await api('obterPainelPublico', codigo); }
+  catch(e){
+    // No site (GitHub): se o site não conseguir falar com o sistema, abre a versão do Google direto (sem passo extra)
+    if (!NO_GOOGLE && !DEMO && !sessionStorageGet('ff_redirecionou')) {
+      sessionStorageSet('ff_redirecionou', '1');
+      location.replace(API_URL + '?c=' + encodeURIComponent(codigo || 'APP'));
+      return false;
+    }
+    $('falhaPainel').style.display='block'; $('msgFalha').textContent = msgErro(e);
+    return false;
+  }
+  $('falhaPainel').style.display='none';
+  if (!dadosAno || dadosAno.ano === painel.ano) dadosAno = painel;
+  // cadastro fechado (sem link ativo): mostra os dados já armazenados, mas não o formulário
+  if (painel.cadastroFechado && !chave){
+    $('cadFechado').style.display='block'; $('msgFechado').textContent=painel.motivoFechado||'';
+    $('etapa1').style.display='none';
+  } else if (!chave) { $('cadFechado').style.display='none'; }
+  montarSeletorAno();
+  renderPainel(); renderCalendario(); renderRelatorios();
+  const bot = painel.telegramBot;
+  $('dicaTelegram').innerHTML = bot
+    ? `Digite seu <b>@usuário</b> (Telegram → Configurações → Nome de usuário) <b>ou</b> o número do celular cadastrado no Telegram. Depois de salvar, toque em <b>“Ativar avisos no Telegram”</b> e em <b>Iniciar</b> no bot <b>@${esc(bot)}</b> — pronto, as mensagens chegam sozinhas.`
+    : 'Digite seu <b>@usuário</b> (Telegram → Configurações → Nome de usuário) <b>ou</b> o número do celular cadastrado no Telegram.';
+  return true;
+}
+function renderPainel(){
+  const p=painel;
+  $('pTotal').textContent=p.total; $('pProx').textContent=p.proximos; $('pJa').textContent=p.jaFizeram; $('pVao').textContent=p.vaoFazer;
+  $('pProxRot').textContent='Aniversários nos próximos '+p.diasAntes+' dias';
+  $('pJaRot').textContent='Já fizeram em '+p.ano; $('pVaoRot').textContent='Ainda vão fazer em '+p.ano;
+  $('listaProx').innerHTML = p.proximosLista.length ? p.proximosLista.map(x=>{
+    const [dd,mm]=x.data.split('/');
+    return `<div class="item${x.dias===0?' hoje':''}"><div class="data"><b>${esc(dd)}</b><small>${MESES[+mm-1]}</small></div>
+      <div class="info"><strong>${esc(x.nome)}</strong><span>${esc(x.semana)}</span></div>
+      <div class="chip">${x.dias===0?'HOJE 🎂':x.dias===1?'AMANHÃ':x.dias+' dias'}</div></div>`;
+  }).join('') : `<div class="vazio">Nenhum aniversário nos próximos ${p.diasAntes} dias.</div>`;
+}
+function barras(obj){
+  const tot=Object.values(obj).reduce((a,b)=>a+b,0)||1, max=Math.max(1,...Object.values(obj));
+  const itens=Object.entries(obj).filter(([,v])=>v>0 || Object.keys(obj).length<=5);
+  if (!itens.length) return '<div class="vazio">Sem dados ainda.</div>';
+  return itens.map(([k,v])=>`<div class="barra"><span>${esc(k)}</span><div class="trilho"><div class="cheia" style="width:${(v/max*100).toFixed(1)}%"></div></div><b title="${Math.round(v/tot*100)}%">${v}</b></div>`).join('');
+}
+/* ===== Seleção de ano: 2026 … 2050 ===== */
+function montarSeletorAno(){
+  const anos=(painel.anos && painel.anos.length) ? painel.anos : [painel.ano];
+  document.querySelectorAll('.sel-ano').forEach(sel => {
+    if (!sel.dataset.pronto){
+      sel.insertAdjacentHTML('beforebegin','<button class="ano-nav" data-passo="-1" title="Ano anterior">‹</button>');
+      sel.insertAdjacentHTML('afterend','<button class="ano-nav" data-passo="1" title="Próximo ano">›</button>');
+      sel.addEventListener('change', () => trocarAno(+sel.value));
+      sel.dataset.pronto='1';
+    }
+    sel.innerHTML=anos.map(a=>`<option value="${a}">${a}${a===painel.anoAtual?' (atual)':''}</option>`).join('');
+    sel.value=String(dadosAno.ano);
+  });
+  document.querySelectorAll('.ano-nav').forEach(b => {
+    const alvo=dadosAno.ano+(+b.dataset.passo);
+    b.disabled=!anos.includes(alvo);
+    b.onclick=()=>{ if(anos.includes(alvo)) trocarAno(alvo); };
+  });
+}
+async function trocarAno(ano){
+  if (!ano || (dadosAno && ano===dadosAno.ano)) return dadosAno;
+  document.querySelectorAll('.sel-ano,.ano-nav').forEach(x=>x.disabled=true);
+  $('calendario').style.opacity=.4;
+  try { dadosAno = ano===painel.ano ? painel : await api('obterPainelPublico', codigo, ano); }
+  catch(e){ toast(msgErro(e), true); }
+  finally { $('calendario').style.opacity=1; document.querySelectorAll('.sel-ano').forEach(x=>x.disabled=false); }
+  montarSeletorAno(); renderCalendario(); renderRelatorios();
+  return dadosAno;
+}
+function mesRef(p){ return p.mesAtual>=0 ? p.mesAtual : new Date().getMonth(); }
+
+function listaMes(i){
+  const p=dadosAno||painel, m=p.meses[i];
+  return m.pessoas.length ? m.pessoas.map(x=>`<div class="item${x.status==='hoje'?' hoje':''}"><div class="data"><b>${String(x.dia).padStart(2,'0')}</b><small>${MESES[i]}</small></div>
+    <div class="info"><strong>${esc(x.nome)}</strong><span>${x.semana?esc(x.semana)+' · ':''}${x.status==='passou'?'✔ já fez aniversário':x.status==='hoje'?'🎂 é hoje!':'🎈 vai fazer'}</span></div></div>`).join('')
+    : '<div class="vazio">Ninguém faz aniversário neste mês.</div>';
+}
+function renderRelatorios(){
+  const p=dadosAno||painel, r=p.relatorio||{porLado:{},faixas:{},estados:{}};
+  const menores=(r.faixas['0 a 12 anos']||0)+(r.faixas['13 a 17 anos']||0), idosos=r.faixas['60 anos ou mais']||0;
+  $('tituloRel').textContent='Relatório da Família '+p.ano;
+  $('relResumo').innerHTML=`
+    <div class="stat"><b>${p.total}</b><span>Família em ${p.ano}</span></div>
+    <div class="stat dest"><b>${p.vaoFazer}</b><span>Ainda vão fazer em ${p.ano}</span></div>
+    <div class="stat"><b>${menores}</b><span>Até 17 anos em ${p.ano}</span></div>
+    <div class="stat"><b>${idosos}</b><span>60 anos ou mais em ${p.ano}</span></div>`;
+  const max=Math.max(1,...p.meses.map(m=>m.pessoas.length));
+  $('relMeses').innerHTML=p.meses.map((m,i)=>`<div class="coluna${i===p.mesAtual?' atual':''}" title="${esc(m.mes)}: ${m.pessoas.length}">
+    <b>${m.pessoas.length||''}</b><div class="pilar" style="height:${(m.pessoas.length/max*120).toFixed(0)}px"></div><span>${MESES[i]}</span></div>`).join('');
+  $('relLado').innerHTML=barras(r.porLado); $('relFaixa').innerHTML=barras(r.faixas);
+  $('relEstado').innerHTML=Object.keys(r.estados||{}).length?barras(r.estados):'<div class="vazio">Ninguém informou o estado civil ainda.</div>';
+  const ref=mesRef(p), seg=(ref+1)%12;
+  $('tituloMesAtual').textContent='Aniversariantes de '+p.meses[ref].mes+' de '+p.ano; $('relMesAtual').innerHTML=listaMes(ref);
+  $('tituloMesSeg').textContent='Em seguida: '+p.meses[seg].mes+(seg===0?' (de '+p.ano+')':''); $('relMesSeg').innerHTML=listaMes(seg);
+}
+$('btnImprimir').onclick = () => { abrirAba('relatorios'); setTimeout(()=>window.print(), 300); };
+
+function renderCalendario(){
+  const p=dadosAno||painel; $('tituloCal').textContent='Calendário da Família '+p.ano;
+  $('notaAno').innerHTML = (p.ano<p.anoAtual ? '📜 Ano que já passou: todos aparecem como ✔ já fizeram.' : p.ano>p.anoAtual ? '🔭 Ano futuro: todos aparecem como 🎈 vão fazer.' : '📍 Ano atual.')
+    + (p.bissexto ? ' · <b>'+p.ano+' é bissexto</b>: quem nasceu em 29/02 comemora no dia 29.' : ' · Quem nasceu em 29/02 comemora em 28/02 neste ano.');
+  $('calendario').innerHTML = p.meses.map((m,i)=>{
+    const pessoas=m.pessoas.filter(x => filtro==='todos' || (filtro==='passou' ? x.status==='passou' : x.status!=='passou'));
+    return `<div class="mes${i===p.mesAtual?' atual':''}" data-mes="${i}" title="Toque para ver ${esc(m.mes)} em tela cheia"><h4>${esc(m.mes)} <small>${m.pessoas.length} · 🔍</small></h4>
+      ${pessoas.length ? pessoas.map(x=>`<div class="pessoa ${x.status}"><b>${String(x.dia).padStart(2,'0')}</b><span>${esc(x.nome)}</span>${x.semana?'<small>'+esc(x.semana)+'</small>':''}</div>`).join('')
+                       : '<div class="nada">—</div>'}</div>`;
+  }).join('');
+}
+/* Clique num mês → mês inteiro em tela cheia */
+$('calendario').addEventListener('click', e => {
+  const c = e.target.closest('.mes'); if (!c) return;
+  MesTela.abrir(dadosAno || painel, +c.dataset.mes, ano => trocarAno(ano));
+});
+$('filtros').addEventListener('click', e => {
+  const f=e.target.dataset.f; if(!f) return; filtro=f;
+  document.querySelectorAll('#filtros button').forEach(b=>b.classList.toggle('ativo', b.dataset.f===f));
+  renderCalendario();
+});
+
+/* ================== ETAPA 1 — SEU CADASTRO ================== */
+$('fParentesco').addEventListener('change', () => $('boxPais').classList.toggle('show', COM_PAIS.includes($('fParentesco').value)));
+$('fNasc').addEventListener('input', () => {
+  const r=checarData($('fNasc').value), d=$('dicaNasc'); $('fNasc').classList.remove('invalido');
+  if (!r.ok){ d.textContent=r.msg; d.className='dica'+(r.msg?' erro':''); if(r.msg) $('fNasc').classList.add('invalido'); return; }
+  if (r.idade<13){ d.innerHTML='⚠️ Crianças de 0 a 12 anos são cadastradas pelo pai, mãe ou responsável, na parte <b>Filhos</b>.'; d.className='dica erro'; return; }
+  const p=proximo(r.n); d.className='dica ok';
+  d.textContent=`🎈 Você ${p.dias===0?'completa':'fará'} ${p.idade} anos em ${fmt(p.data).slice(0,5)} (${SEMANA[p.data.getDay()]})`;
+});
+
+function mostrarResultado(el, ok, detalhe){
+  el.className='resultado show '+(ok?'sucesso':'falha');
+  el.innerHTML = ok ? '✅ Seus dados foram salvos com sucesso!' : '❌ Seus dados não foram salvos. Tente novamente!';
+  if (detalhe) el.innerHTML += '<small>'+esc(detalhe)+'</small>';
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const res=$('resultado');
+  const nome=formatarNome($('fNome').value).trim(); $('fNome').value=nome;
+  if (!$('fConfirmo').checked) return mostrarResultado(res, false, 'Marque a caixa de confirmação antes de salvar.');
+  if (nome.split(' ').length<2){ $('fNome').classList.add('invalido'); return mostrarResultado(res, false, 'Digite seu nome completo (nome e sobrenome).'); }
+  const r=checarData($('fNasc').value);
+  if (!r.ok){ $('fNasc').classList.add('invalido'); return mostrarResultado(res, false, r.msg || 'Informe a data de nascimento (00/00/0000).'); }
+  if (r.idade<13) return mostrarResultado(res, false, 'Crianças de 0 a 12 anos são cadastradas pelo pai, mãe ou responsável.');
+  const cel=$('fCelular').value.replace(/\D/g,''), email=$('fEmail').value.trim(), tg=$('fTelegram').value.trim();
+  if (cel && (cel.length<10||cel.length>11)){ $('fCelular').classList.add('invalido'); return mostrarResultado(res,false,'Celular incompleto: use (00) 00000-0000 com DDD, ou deixe em branco.'); }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $('fEmail').classList.add('invalido'); return mostrarResultado(res,false,'Informe um e-mail válido.'); }
+  if (!telegramValido(tg)){ $('fTelegram').classList.add('invalido'); return mostrarResultado(res,false,'Informe seu Telegram: @usuário (ex.: @maria_souza) ou o número cadastrado no Telegram.'); }
+  const comPais=COM_PAIS.includes($('fParentesco').value);
+  const dados={ confirmo:true, nome, nascimento:$('fNasc').value, estadoCivil:$('fEstadoCivil').value, parentesco:$('fParentesco').value,
+    lado:$('fLado').value, pai:comPais?$('fPai').value.trim():'', mae:comPais?$('fMae').value.trim():'',
+    celular:$('fCelular').value, email, tgUser:tg };
+  ocupar($('btnSalvar'), true);
+  try {
+    const out=await api('cadastrarPublico', codigo, dados);
+    chave=out.chave; meuNome=out.nome;
+    ocupar($('btnSalvar'), false);
+    mostrarResultado(res, true);
+    mostrarAtivacaoTelegram(out);
+    $('form').querySelectorAll('input,select,button').forEach(x=>x.disabled=true);
+    carregarPainel();
+    if ($('fTemFilhos').checked) setTimeout(abrirEtapaFilhos, 900);
+    else setTimeout(()=>concluir('Obrigado, '+meuNome.split(' ')[0]+'! Seu cadastro foi concluído.'), 1800);
+  } catch(err){
+    ocupar($('btnSalvar'), false);
+    mostrarResultado(res, false, msgErro(err).replace('LINK_INVALIDO|',''));
+  }
+});
+
+/* ================== ATIVAR TELEGRAM (automático) ================== */
+function telegramValido(v){
+  v=String(v||'').trim(); if (!v) return false;
+  if (/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v)) return true;
+  const d=v.replace(/\D/g,''); return /^[+\d\s().-]+$/.test(v) && d.length>=10 && d.length<=13;
+}
+let timerTg=null;
+function mostrarAtivacaoTelegram(out){
+  const box=$('boxTelegram'); if (!out.linkTelegram){ box.style.display='none'; return; }
+  box.style.display='block';
+  box.innerHTML=`<h2>📲 Ative seus avisos no Telegram</h2>
+    <p class="intro">Falta só um toque: abra o bot da família e toque em <b>Iniciar</b>. O sistema reconhece você sozinho.</p>
+    <a class="btn cheio" id="btnAtivarTg" href="${esc(out.linkTelegram)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">✈️ Ativar avisos no Telegram</a>
+    <div class="resultado show" id="statusTg" style="background:var(--preto3);border:1px dashed var(--ouro);color:var(--texto)">⏳ Aguardando você tocar em <b>Iniciar</b> no Telegram…</div>`;
+  $('btnAtivarTg').addEventListener('click', ()=>vigiarTelegram());
+}
+function vigiarTelegram(){
+  clearInterval(timerTg); let n=0;
+  timerTg=setInterval(async()=>{
+    n++;
+    try{
+      const r=await api('statusTelegram', chave);
+      if (r.vinculado){ clearInterval(timerTg); const s=$('statusTg'); s.className='resultado show sucesso'; s.style.cssText='';
+        s.innerHTML='✅ Telegram ativado! Você vai receber os avisos de aniversário automaticamente.'; }
+      else if (r.expirado || n>=40){ clearInterval(timerTg);
+        $('statusTg').innerHTML='Se você já tocou em <b>Iniciar</b>, a ativação será concluída em até 5 minutos. Se o bot pedir, toque em <b>📱 Compartilhar meu número</b>.'; }
+    }catch(_){}
+  }, 4000);
+}
+
+/* ================== ETAPA 2 — FILHOS ================== */
+$('fTemFilhos').addEventListener('change', e => e.target.closest('.confirma').classList.toggle('marcada', e.target.checked));
+$('numFilhos').innerHTML = Array.from({length:10},(_,i)=>`<label><input type="radio" name="qtd" value="${i+1}"><span>${i+1}</span></label>`).join('');
+function abrirEtapaFilhos(){
+  $('etapa2').style.display='block';
+  $('etapa2').scrollIntoView({behavior:'smooth', block:'start'});
+}
+$('numFilhos').addEventListener('change', e => {
+  const n=+e.target.value;
+  $('resultadoFilhos').className='resultado';
+  if (n===0){ concluir('Obrigado, '+meuNome.split(' ')[0]+'! Seu cadastro foi concluído.'); return; }
+  $('boxSouPai').style.display='block';
+  montarFilhos(n);
+});
+$('fSou').addEventListener('change', preencherPais);
+
+function montarFilhos(n){
+  const atuais=[...document.querySelectorAll('.filho')].map(lerFilho);
+  $('formsFilhos').innerHTML = Array.from({length:n},(_,i)=>`
+    <div class="filho" data-i="${i}">
+      <h3><span>👶 Filho(a) ${i+1}</span><span class="idade-ok"></span></h3>
+      <div class="grade">
+        <div class="full"><label>Nome completo <i>*</i></label><input class="nome-auto c-nome" placeholder="Nome completo do(a) filho(a)" maxlength="120" autocapitalize="words"></div>
+        <div><label>Data de nascimento <i>*</i></label><input class="data-auto c-nasc" placeholder="00/00/0000" inputmode="numeric" maxlength="10"><div class="dica c-dica"></div></div>
+        <div><label>Celular (se tiver)</label><input class="cel-auto c-cel" inputmode="tel" placeholder="(00) 00000-0000" maxlength="15"></div>
+        <div class="alerta-maior"></div>
+        <div><label>Pai</label><input class="nome-auto c-pai" placeholder="Nome do pai" maxlength="120"></div>
+        <div><label>Mãe</label><input class="nome-auto c-mae" placeholder="Nome da mãe" maxlength="120"></div>
+        <div><label>E-mail (se tiver)</label><input class="c-email" type="email" inputmode="email" placeholder="email@gmail.com"></div>
+        <div><label>Telegram (se tiver)</label><input class="tg-user c-tg" placeholder="@usuário ou número" maxlength="40" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+      </div>
+    </div>`).join('');
+  prepararCampos($('formsFilhos'));
+  document.querySelectorAll('.filho').forEach((f,i) => {
+    if (atuais[i]) escreverFilho(f, atuais[i]);
+    f.querySelector('.c-nasc').addEventListener('input', () => checarFilho(f));
+    if (atuais[i]) checarFilho(f);
+  });
+  preencherPais();
+  $('btnFilhos').style.display='block';
+}
+function lerFilho(f){
+  const q=c=>f.querySelector(c).value.trim();
+  return { nome:formatarNome(q('.c-nome')).trim(), nascimento:q('.c-nasc'), celular:q('.c-cel'), pai:q('.c-pai'), mae:q('.c-mae'), email:q('.c-email'), tgUser:q('.c-tg') };
+}
+function escreverFilho(f, d){
+  f.querySelector('.c-nome').value=d.nome; f.querySelector('.c-nasc').value=d.nascimento; f.querySelector('.c-cel').value=d.celular;
+  f.querySelector('.c-pai').value=d.pai; f.querySelector('.c-mae').value=d.mae; f.querySelector('.c-email').value=d.email; f.querySelector('.c-tg').value=d.tgUser||'';
+}
+function preencherPais(){
+  const sou=$('fSou').value;
+  document.querySelectorAll('.filho').forEach(f => {
+    if (sou==='pai' && !f.querySelector('.c-pai').value) f.querySelector('.c-pai').value=meuNome;
+    if (sou==='mae' && !f.querySelector('.c-mae').value) f.querySelector('.c-mae').value=meuNome;
+  });
+}
+/** Detecta maior de idade: mostra aviso e impede salvar esse filho */
+function checarFilho(f){
+  const r=checarData(f.querySelector('.c-nasc').value), dica=f.querySelector('.c-dica'), ok=f.querySelector('.idade-ok');
+  f.classList.remove('maior'); dica.textContent=''; dica.className='dica c-dica'; ok.textContent='';
+  if (!r.ok){ if (r.msg){ dica.textContent=r.msg; dica.className='dica c-dica erro'; } return null; }
+  if (r.idade>=13){
+    f.classList.add('maior');
+    const nome=formatarNome(f.querySelector('.c-nome').value).trim().split(' ')[0] || 'Este(a) filho(a)';
+    f.querySelector('.alerta-maior').innerHTML=`ℹ️ <b>${esc(nome)} tem ${r.idade} anos.</b> A partir de 13 anos, ele(a) mesmo(a) faz o cadastro por este link — compartilhe com ele(a). Este formulário não será salvo.`;
+    return false;
+  }
+  ok.textContent='✔ '+r.idade+(r.idade===1?' ano':' anos');
+  return true;
+}
+
+$('btnFilhos').onclick = async () => {
+  const res=$('resultadoFilhos'), filhos=[], pulados=[];
+  for (const f of document.querySelectorAll('.filho')){
+    const d=lerFilho(f), st=checarFilho(f);
+    if (st===false){ pulados.push(d.nome || 'filho(a) maior de idade'); continue; }
+    if (d.nome.split(' ').length<2){ f.querySelector('.c-nome').classList.add('invalido'); return mostrarResultado(res,false,'Digite o nome completo de cada filho(a).'); }
+    if (st===null){ f.querySelector('.c-nasc').classList.add('invalido'); return mostrarResultado(res,false,'Confira a data de nascimento de cada filho(a) (00/00/0000).'); }
+    if (d.tgUser && !telegramValido(d.tgUser)){ f.querySelector('.c-tg').classList.add('invalido'); return mostrarResultado(res,false,'Telegram do(a) filho(a): use @usuário ou o número do Telegram.'); }
+    filhos.push(d);
+  }
+  if (!filhos.length) return mostrarResultado(res,false,'Nenhum filho de 0 a 12 anos para salvar. A partir de 13 anos, a pessoa faz o próprio cadastro pelo link.');
+  ocupar($('btnFilhos'), true);
+  try {
+    const out=await api('cadastrarFilhos', codigo, chave, filhos);
+    const recusados=out.recusados.map(r=>r.nome+': '+r.motivo).concat(pulados.map(n=>n+': tem 13 anos ou mais, faz o próprio cadastro pelo link'));
+    ocupar($('btnFilhos'), false);
+    if (out.salvos.length){
+      $('btnFilhos').disabled=true;
+      mostrarResultado(res, true, 'Salvos: '+out.salvos.join(', ')+(recusados.length?' · Não salvos: '+recusados.join(' | '):''));
+      carregarPainel();
+      setTimeout(()=>concluir('Pronto! Você e '+out.salvos.length+' filho(s) estão cadastrados. 💙'), 1800);
+    } else {
+      mostrarResultado(res, false, recusados.join(' | '));
+    }
+  } catch(err){
+    ocupar($('btnFilhos'), false);
+    mostrarResultado(res, false, msgErro(err).replace('LINK_INVALIDO|',''));
+  }
+};
+
+/* ================== MEU CADASTRO (só o próprio) ================== */
+let chaveEdicao = null;
+$('eParentesco').addEventListener('change', () => $('eBoxPais').classList.toggle('show', COM_PAIS.includes($('eParentesco').value)));
+function preencherEdicao(d){
+  $('eNome').value=d.nome||''; $('eNasc').value=d.nascimento||''; $('eEstadoCivil').value=d.estadoCivil||'';
+  $('eParentesco').value=d.parentesco||''; $('eLado').value=d.lado||''; $('ePai').value=d.pai||''; $('eMae').value=d.mae||'';
+  $('eCelular').value=d.celular||''; $('eEmail').value=d.email||''; $('eTelegram').value=d.tgUser||'';
+  $('eBoxPais').classList.toggle('show', COM_PAIS.includes(d.parentesco||''));
+  $('eDicaTg').textContent = d.telegramAtivo ? '✅ Avisos do Telegram ativados.' : 'Avisos do Telegram ainda não ativados: depois de salvar, abra o bot da família e toque em Iniciar.';
+  $('meuOla').innerHTML='Olá, <b>'+esc((d.nome||'').split(' ')[0])+'</b>! Corrija o que precisar e toque em <b>Salvar alterações</b>.';
+  $('eConfirmo').checked=false; $('resMeu').className='resultado';
+  $('meuBuscar').style.display='none'; $('meuEditar').style.display='block';
+}
+async function abrirMeuCadastro(dadosBusca, btn){
+  const res=$('resBuscar');
+  ocupar(btn, true);
+  try {
+    const r = await api('buscarMeuCadastro', codigo, dadosBusca);
+    chaveEdicao = r.chave; preencherEdicao(r.dados); abrirAba('meu');
+  } catch(e){ res.className='resultado show falha'; res.innerHTML='❌ '+esc(msgErro(e)); }
+  finally { ocupar(btn, false); }
+}
+$('btnBuscarMeu').onclick = e => {
+  const nome=formatarNome($('mNome').value).trim(); $('mNome').value=nome;
+  if (nome.split(' ').length<2 || !checarData($('mNasc').value).ok || !$('mContato').value.trim()){
+    const res=$('resBuscar'); res.className='resultado show falha'; res.innerHTML='❌ Preencha o nome completo, a data de nascimento e um contato do cadastro.'; return;
+  }
+  abrirMeuCadastro({ nome, nascimento:$('mNasc').value, contato:$('mContato').value.trim() }, e.currentTarget);
+};
+$('btnCorrigir').onclick = e => abrirMeuCadastro({ chave }, e.currentTarget);
+$('btnSairMeu').onclick = () => { chaveEdicao=null; $('meuEditar').style.display='none'; $('meuBuscar').style.display='block'; $('resBuscar').className='resultado'; };
+$('formMeu').addEventListener('submit', async e => {
+  e.preventDefault();
+  const res=$('resMeu');
+  if (!$('eConfirmo').checked) return mostrarResultado(res,false,'Marque a caixa de confirmação antes de salvar.');
+  const nome=formatarNome($('eNome').value).trim(); $('eNome').value=nome;
+  if (nome.split(' ').length<2) return mostrarResultado(res,false,'Digite o nome completo.');
+  const r=checarData($('eNasc').value); if (!r.ok) return mostrarResultado(res,false,r.msg||'Confira a data de nascimento.');
+  const email=$('eEmail').value.trim(), tg=$('eTelegram').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return mostrarResultado(res,false,'Informe um e-mail válido.');
+  if (!telegramValido(tg)) return mostrarResultado(res,false,'Informe seu Telegram: @usuário ou o número do Telegram.');
+  const comPais=COM_PAIS.includes($('eParentesco').value);
+  const dados={ nome, nascimento:$('eNasc').value, estadoCivil:$('eEstadoCivil').value, parentesco:$('eParentesco').value, lado:$('eLado').value,
+    pai:comPais?$('ePai').value.trim():'', mae:comPais?$('eMae').value.trim():'', celular:$('eCelular').value, email, tgUser:tg };
+  ocupar($('btnSalvarMeu'), true);
+  try {
+    const out=await api('atualizarMeuCadastro', chaveEdicao, dados);
+    mostrarResultado(res, true, 'Seus dados foram atualizados.');
+    preencherEdicao(out.dados); res.className='resultado show sucesso'; res.innerHTML='✅ Seus dados foram atualizados com sucesso!';
+    carregarPainel();
+  } catch(err){ mostrarResultado(res, false, msgErro(err)); }
+  finally { ocupar($('btnSalvarMeu'), false); }
+});
+
+/* ================== ETAPA 3 — CONCLUÍDO ================== */
+function concluir(msg){
+  $('etapa1').style.display='none'; $('etapa2').style.display='none';
+  $('msgFinal').textContent=msg; $('etapa3').style.display='block';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+$('btnVerCal').onclick = () => abrirAba('calendario');
+$('btnOutro').onclick = () => {
+  $('form').reset(); $('form').querySelectorAll('input,select,button').forEach(x=>x.disabled=false);
+  $('resultado').className='resultado'; $('resultadoFilhos').className='resultado'; $('dicaNasc').textContent='';
+  $('boxPais').classList.remove('show'); $('formsFilhos').innerHTML=''; document.querySelector('.filhos-check').classList.remove('marcada'); $('btnFilhos').style.display='none'; $('btnFilhos').disabled=false;
+  $('boxSouPai').style.display='none'; $('fSou').value=''; document.querySelectorAll('input[name=qtd]').forEach(r=>r.checked=false);
+  chave=null; meuNome=''; clearInterval(timerTg); $('boxTelegram').style.display='none';
+  $('etapa3').style.display='none'; $('etapa1').style.display='block'; window.scrollTo({top:0, behavior:'smooth'});
+};
+
+/* ================== MODO DEMONSTRAÇÃO (fora do Apps Script) ================== */
+const Mock = (() => {
+  const base=(dias,anos)=>{ const d=new Date(hoje()); d.setDate(d.getDate()+dias); d.setFullYear(d.getFullYear()-anos); return fmt(d); };
+  let pessoas=[['Lia Bissexta Reis','29/02/2000'],['Maria Souza',base(0,62)],['João Pereira',base(3,35)],['Ana Pereira',base(6,9)],['Carlos Nascimento',base(21,40)],
+               ['Francisca Lima',base(75,88)],['Pedro Souza',base(-40,30)],['Luana Lima',base(-120,15)],['Rita Pereira',base(150,51)]];
+  const nomeCurto=n=>{ const p=n.split(' '); return p.length>1?p[0]+' '+p[p.length-1]:p[0]; };
+  return {
+    obterPainelPublico: (c, anoPedido) => {
+      const h=hoje(), anoAtual=h.getFullYear(), anos=[]; for(let a=Math.min(2026,anoAtual);a<=Math.max(2050,anoAtual+5);a++) anos.push(a);
+      const ano=anos.includes(+anoPedido)?+anoPedido:anoAtual;
+      const meses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'].map(m=>({mes:m,pessoas:[]}));
+      let ja=0, vao=0; const prox=[];
+      pessoas.forEach(([nome,nasc])=>{
+        const n=parseData(nasc);
+        const px=proximo(n); if (px.dias<=7) prox.push({nome:nomeCurto(nome), data:fmt(px.data).slice(0,5), dias:px.dias, semana:SEMANA[px.data.getDay()]});
+        if (n.a>ano) return;
+        const dA=noAno(n,ano), st=dA<h?'passou':(+dA===+h?'hoje':'vai');
+        st==='passou'?ja++:vao++;
+        meses[dA.getMonth()].pessoas.push({nome:nomeCurto(nome), dia:dA.getDate(), status:st, semana:SEMANA[dA.getDay()].slice(0,3)});
+      });
+      meses.forEach(m=>m.pessoas.sort((a,b)=>a.dia-b.dia)); prox.sort((a,b)=>a.dias-b.dias);
+      return {ok:true, cadastroFechado:new URLSearchParams(location.search).has('fechado'), motivoFechado:'Este link expirou. Peça um novo link a quem organiza a família.', total:pessoas.length, jaFizeram:ja, vaoFazer:vao, proximos:prox.length, diasAntes:7, proximosLista:prox, meses, mesAtual:ano===anoAtual?h.getMonth():-1, ano, anoAtual, anos, bissexto:bissexto(ano), telegramBot:'FamiliaForteBot',
+        relatorio:{porLado:{'Paterno':3,'Materno':3,'Ambos':1,'Não informado':pessoas.length-7>0?pessoas.length-7:0},
+                   faixas:{'0 a 12 anos':1,'13 a 17 anos':1,'18 a 29 anos':0,'30 a 59 anos':4,'60 anos ou mais':2},
+                   estados:{'Casado(a)':3,'Solteiro(a)':2,'Viúvo(a)':2}, viaLink:5, comContato:4}};
+    },
+    cadastrarPublico: (c,d) => { if(!d.confirmo) throw new Error('Marque a caixa de confirmação para salvar.'); pessoas.push([d.nome,d.nascimento]); return {ok:true, msg:'Seus dados foram salvos com sucesso!', chave:'demo', nome:d.nome, id:'A1B2C3D4', telegramBot:'FamiliaForteBot', linkTelegram:'https://t.me/FamiliaForteBot?start=A1B2C3D4'}; },
+    statusTelegram: (() => { let n=0; return () => ({vinculado: ++n>=2}); })(),
+    cadastrarFilhos: (c,k,fs) => { fs.forEach(f=>pessoas.push([f.nome,f.nascimento])); return {ok:true, salvos:fs.map(f=>f.nome), recusados:[]}; },
+    buscarMeuCadastro: (c,d) => {
+      if (d.chave) return {chave:'demo-ed', dados:{nome:'Ana de Souza',nascimento:'01/02/1990',email:'ana@gmail.com',tgUser:'@ana_souza',celular:'',estadoCivil:'',parentesco:'',lado:'',pai:'',mae:'',telegramAtivo:false}};
+      if (!/maria/i.test(d.nome) || d.contato!=='maria@gmail.com') throw new Error('Não encontrei um cadastro com esses dados. Confira o nome completo, a data de nascimento e o contato.');
+      return {chave:'demo-ed', dados:{nome:'Maria Souza',nascimento:d.nascimento,email:'maria@gmail.com',tgUser:'@maria_souza',celular:'(97) 98101-4086',estadoCivil:'Casado(a)',parentesco:'Mãe',lado:'Materno',pai:'',mae:'',telegramAtivo:true}}; },
+    atualizarMeuCadastro: (k,d) => ({ok:true, msg:'Seus dados foram atualizados com sucesso!', dados:Object.assign({telegramAtivo:true}, d)})
+  };
+})();
+
+/* ================== CALENDÁRIO DO MÊS EM TELA CHEIA ==================
+   Clique num mês do calendário anual → abre o mês inteiro ocupando a tela,
+   com os dias da semana e os aniversariantes em cada dia.
+   ‹ › (ou setas do teclado / deslizar o dedo) trocam o mês; passa de ano sozinho. */
+const MesTela = (() => {
+  const NOMES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const SEM = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  let dados = null, mes = 0, trocarAnoFn = null;
+  const css = `
+  #mesTela{position:fixed;inset:0;z-index:90;background:rgba(12,34,51,.55);display:none;padding:12px}
+  #mesTela.mostra{display:flex;align-items:center;justify-content:center}
+  #mesTela .caixa{background:#fff;border-radius:18px;width:min(1280px,100%);height:min(920px,100%);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px rgba(11,42,74,.35)}
+  #mesTela .cab{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #DCEBF6}
+  #mesTela .cab h3{flex:1;text-align:center;margin:0;font:700 clamp(18px,3vw,30px) 'Sora',system-ui,sans-serif;color:#1F78B4}
+  #mesTela .cab small{display:block;font:600 12px system-ui,sans-serif;color:#6A8296}
+  #mesTela .nav{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid #DCEBF6;background:#fff;color:#1F78B4;font:700 20px system-ui,sans-serif;cursor:pointer;transition:.2s}
+  #mesTela .nav:hover,#mesTela .nav:focus-visible{background:#0B2A4A;color:#fff;border-color:#0B2A4A;outline:none}
+  #mesTela .nav:disabled{opacity:.3;cursor:default;background:#fff;color:#1F78B4}
+  #mesTela .grade{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px;min-height:0}
+  #mesTela .sem{font:700 12px system-ui,sans-serif;color:#6A8296;text-align:center;text-transform:uppercase;padding:2px 0;align-self:end}
+  #mesTela .dia{border:1px solid #DCEBF6;border-radius:10px;padding:4px 6px;overflow:auto;min-height:0;background:#FAFCFE}
+  #mesTela .dia.vazio{background:transparent;border-color:transparent}
+  #mesTela .dia.tem{background:#EAF6FE;border-color:#9FD5F7}
+  #mesTela .dia.hoje{border:2px solid #0B2A4A}
+  #mesTela .num{font:700 clamp(11px,1.4vw,15px) system-ui,sans-serif;color:#14212B}
+  #mesTela .dia.fds .num{color:#1F78B4}
+  #mesTela .pes{display:block;margin-top:3px;font:600 clamp(10px,1.25vw,13px) system-ui,sans-serif;color:#0B2A4A;background:#fff;border-left:3px solid #7CC4F0;border-radius:6px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #mesTela .pes.passou{opacity:.6}
+  #mesTela .pes.hoje{border-left-color:#0B2A4A;background:#D7EFFF}
+  #mesTela .rodape{padding:8px 12px;border-top:1px solid #DCEBF6;font:500 12px system-ui,sans-serif;color:#6A8296;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  @media(max-width:640px){
+    #mesTela{padding:0} #mesTela .caixa{border-radius:0;width:100%;height:100%}
+    #mesTela .grade{gap:2px;padding:4px} #mesTela .dia{padding:2px 3px;border-radius:6px}
+    #mesTela .pes{font-size:9.5px;padding:2px 3px;border-left-width:2px;white-space:normal;line-height:1.15;word-break:break-word;overflow:visible}
+    #mesTela .nav{width:38px;height:38px}
+  }`;
+  function preparar(){
+    if (document.getElementById('mesTela')) return;
+    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    const d = document.createElement('div'); d.id = 'mesTela';
+    d.innerHTML = `<div class="caixa" role="dialog" aria-modal="true" aria-labelledby="mesTitulo">
+      <div class="cab"><button class="nav" data-m="-1" title="Mês anterior">‹</button>
+        <h3 id="mesTitulo"></h3>
+        <button class="nav" data-m="1" title="Próximo mês">›</button>
+        <button class="nav" data-fechar="1" title="Fechar">✕</button></div>
+      <div class="grade" id="mesGrade"></div>
+      <div class="rodape"><span>🎈 vai fazer</span><span>✔ já fez</span><span>🎂 hoje</span><span>‹ › troca o mês</span><span>✕ ou Esc fecha</span></div></div>`;
+    document.body.appendChild(d);
+    d.addEventListener('click', e => {
+      const b = e.target.closest ? e.target.closest('button') : null;
+      if (e.target === d || (b && b.dataset.fechar)) return fechar();
+      if (b && b.dataset.m) mover(+b.dataset.m);
+    });
+    document.addEventListener('keydown', e => {
+      if (!d.classList.contains('mostra')) return;
+      if (e.key === 'Escape') fechar();
+      if (e.key === 'ArrowLeft') mover(-1);
+      if (e.key === 'ArrowRight') mover(1);
+    });
+    let x0 = null;
+    d.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    d.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) mover(dx < 0 ? 1 : -1); x0 = null; });
+  }
+  function desenhar(){
+    const p = dados, ano = p.ano;
+    const prim = new Date(ano, mes, 1).getDay(), ndias = new Date(ano, mes + 1, 0).getDate();
+    const h = new Date();
+    const qtd = (p.meses[mes].pessoas || []).length;
+    document.getElementById('mesTitulo').innerHTML = NOMES[mes] + ' de ' + ano +
+      '<small>' + (qtd ? qtd + (qtd === 1 ? ' aniversariante' : ' aniversariantes') : 'Nenhum aniversário neste mês') + '</small>';
+    const porDia = {};
+    (p.meses[mes].pessoas || []).forEach(x => { (porDia[x.dia] = porDia[x.dia] || []).push(x); });
+    let html = SEM.map(s => `<div class="sem">${s}</div>`).join('');
+    for (let i = 0; i < prim; i++) html += '<div class="dia vazio"></div>';
+    for (let dia = 1; dia <= ndias; dia++) {
+      const l = porDia[dia] || [], sem = (prim + dia - 1) % 7;
+      const hoje = h.getFullYear() === ano && h.getMonth() === mes && h.getDate() === dia;
+      html += `<div class="dia${l.length ? ' tem' : ''}${hoje ? ' hoje' : ''}${sem === 0 || sem === 6 ? ' fds' : ''}"><div class="num">${dia}</div>` +
+        l.map(x => `<span class="pes ${x.status}" title="${esc(x.nome)}${x.idade != null ? ' — ' + x.idade + ' anos' : ''}">${x.status === 'hoje' ? '🎂' : x.status === 'passou' ? '✔' : '🎈'} ${esc(x.nome)}${x.idade != null ? ' (' + x.idade + ')' : ''}</span>`).join('') +
+        '</div>';
+    }
+    const resto = (7 - ((prim + ndias) % 7)) % 7;
+    for (let i = 0; i < resto; i++) html += '<div class="dia vazio"></div>';
+    const g = document.getElementById('mesGrade');
+    g.innerHTML = html;
+    g.style.gridTemplateRows = `auto repeat(${Math.ceil((prim + ndias) / 7)}, minmax(0,1fr))`;
+    const anos = p.anos || [ano];
+    document.querySelector('#mesTela [data-m="-1"]').disabled = mes === 0 && !anos.includes(ano - 1);
+    document.querySelector('#mesTela [data-m="1"]').disabled = mes === 11 && !anos.includes(ano + 1);
+  }
+  async function mover(delta){
+    let m = mes + delta;
+    if (m < 0 || m > 11) {
+      const novoAno = dados.ano + (m < 0 ? -1 : 1);
+      if (!trocarAnoFn || !(dados.anos || []).includes(novoAno)) return;
+      const nd = await trocarAnoFn(novoAno);
+      if (!nd || nd.ano !== novoAno) return;
+      dados = nd; m = (m + 12) % 12;
+    }
+    mes = m; desenhar();
+  }
+  function abrir(p, m, trocarAno){
+    preparar(); dados = p; mes = m; trocarAnoFn = trocarAno || null;
+    desenhar();
+    document.getElementById('mesTela').classList.add('mostra');
+    document.body.style.overflow = 'hidden';
+  }
+  function fechar(){
+    const d = document.getElementById('mesTela');
+    if (d) d.classList.remove('mostra');
+    document.body.style.overflow = '';
+  }
+  return { abrir, fechar };
+})();
+
+/* ================== INÍCIO ================== */
+function sessionStorageGet(k){ try{ return sessionStorage.getItem(k); }catch(_){ return null; } }
+function sessionStorageSet(k,v){ try{ sessionStorage.setItem(k,v); }catch(_){} }
+async function iniciar(c){
+  codigo = (c === 'APP') ? '' : (c || '');
+  $('app').style.display='block';            // o app SEMPRE aparece (nunca tela em branco)
+  await carregarPainel();
+  $('carregando').style.display='none';
+}
+/* Link do gerenciador (administrador): o próprio link do sistema, que pede senha. */
+(function(){
+  const el = $('linkAdmin');
+  if (!DEMO && !NO_GOOGLE) el.href = API_URL; else el.style.display = 'none';
+})();
+
+/* ================== INSTALAR APP (celular e computador) ================== */
+(function(){
+  const ua = navigator.userAgent || '';
+  const ehIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const ehAndroid = /Android/i.test(ua);
+  const interno = /FBAN|FBAV|Instagram|Line\/|WhatsApp|; wv\)/i.test(ua);
+  const instalado = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  let pedido = null;
+  const ler = k => { try{ return localStorage.getItem(k); }catch(_){ return null; } };
+  const gravar = (k,v) => { try{ localStorage.setItem(k,v); }catch(_){} };
+  function mostrar(modo){
+    if (instalado() || Date.now() - (+ler('ff_inst_fechado') || 0) < 3 * 864e5) return;
+    const btn = $('btnInstalar'), passos = $('instPassos');
+    passos.innerHTML = ''; btn.style.display = '';
+    if (modo === 'ios') {
+      $('instTexto').textContent = 'No iPhone, a instalação é pelo Safari:';
+      passos.innerHTML = '<div class="passos">1. Toque em <b>Compartilhar</b> ⬆️<br>2. Toque em <b>Adicionar à Tela de Início</b><br>3. Toque em <b>Adicionar</b></div>';
+      btn.style.display = 'none';
+    } else if (modo === 'interno') {
+      $('instTexto').textContent = 'Para instalar, abra este link no navegador:';
+      passos.innerHTML = ehIOS ? '<div class="passos">Toque em <b>⋯</b> e escolha <b>Abrir no Safari</b>.</div>'
+                               : '<div class="passos">Toque em <b>⋮</b> e escolha <b>Abrir no Chrome</b>.</div>';
+      btn.textContent = '📋 Copiar link';
+      btn.onclick = () => navigator.clipboard?.writeText(location.href).then(() => toast('Link copiado! Cole no navegador.'), () => toast(location.href));
+    } else if (modo === 'manual') {
+      $('instTexto').textContent = 'Instale pelo menu do navegador:';
+      passos.innerHTML = '<div class="passos">Toque em <b>⋮</b> e depois em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</div>';
+      btn.style.display = 'none';
+    } else {
+      $('instTexto').textContent = 'Abra direto da tela do celular, como um aplicativo.';
+      btn.textContent = '📲 Instalar';
+      btn.onclick = async () => {
+        if (!pedido) return mostrar('manual');
+        pedido.prompt(); const r = await pedido.userChoice; pedido = null;
+        $('instalar').classList.remove('mostra');
+        if (r.outcome === 'accepted') toast('Instalando o app Família Forte…');
+      };
+    }
+    $('instalar').classList.add('mostra');
+  }
+  $('btnFecharInst').onclick = () => { $('instalar').classList.remove('mostra'); gravar('ff_inst_fechado', String(Date.now())); };
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; mostrar('auto'); });
+  window.addEventListener('appinstalled', () => { $('instalar').classList.remove('mostra'); toast('✅ App instalado! Procure o ícone na tela do celular.'); });
+  if (DEMO || NO_GOOGLE || location.protocol === 'file:') return;   // instalar app só no site
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  setTimeout(() => {
+    if (instalado()) return;
+    if (interno) return mostrar('interno');
+    if (ehIOS) return mostrar('ios');
+    setTimeout(() => { if (!pedido && ehAndroid) mostrar('manual'); }, 6000);
+  }, 4000);
+})();
+
+/* Código do link de cadastro: vem do endereço (…/?c=CODIGO). Sem código → link ativo mais recente. */
+function normCodigo(x){ return String(x||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,20); }
+(function(){
+  if (DEMO) { $('avisoDemo').style.display = 'block'; return iniciar('DEMO'); }
+  if (NO_GOOGLE) {   // dentro do Google: lê o ?c= do endereço pelo próprio Google
+    return google.script.url.getLocation(loc => { const p = loc.parameter || {}; iniciar(normCodigo(p.c || p.C || p.codigo || '')); });
+  }
+  const q = new URLSearchParams(location.search);
+  iniciar(normCodigo(q.get('c') || q.get('C') || q.get('codigo') || ''));
+})();
+</script>
+</body>
+</html>

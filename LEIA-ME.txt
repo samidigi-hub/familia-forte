@@ -1,0 +1,50 @@
+SITE DO CADASTRO — FAMÍLIA FORTE (GitHub)
+==========================================
+
+O sistema agora tem 3 partes SEPARADAS:
+
+  1) Code.gs ........ BACK-END  → fica no Google Apps Script
+  2) Index.html ..... GERENCIADOR (administrador, com senha)
+                      → fica no Google Apps Script
+                      → abre em: https://script.google.com/macros/s/…/exec
+  3) Cadastro.html .. APP DO USUÁRIO (família)  → fica AQUI, no GitHub
+                      → abre em: https://samidigi-hub.github.io/familia-forte/
+
+ARQUIVOS DESTA PASTA (envie TODOS para o repositório familia-forte):
+  Cadastro.html         -> o app da família (cadastro, painel, calendário, relatórios)
+  index.html            -> abre o Cadastro.html (mantém o ?c=CODIGO dos links)
+  manifest.webmanifest  -> nome, cores e ícones do app instalável
+  sw.js                 -> deixa o app instalável no celular
+  icones/               -> ícones do app
+
+
+ÚNICA CONFIGURAÇÃO
+------------------
+No Cadastro.html existe UMA linha com o link do sistema (back-end):
+
+  const API_URL = 'https://script.google.com/macros/s/……/exec';
+
+Ela já vem preenchida. Se o seu link for outro (ou se você criar uma
+implantação NOVA no Apps Script), troque só o que está entre as aspas.
+
+
+COMO ENVIAR PARA O GITHUB
+-------------------------
+1. github.com/samidigi-hub/familia-forte → Add file → Upload files.
+2. Arraste Cadastro.html, index.html, manifest.webmanifest, sw.js e a pasta icones.
+   (Os arquivos com o mesmo nome são substituídos.)
+3. Commit changes. Espere 1–2 minutos.
+
+
+DEPOIS, NO GERENCIADOR
+----------------------
+Link de Cadastro → 1. Endereços do Sistema:
+  A) Link do gerenciador: cole o …/exec e salve.
+  B) Site do cadastro:    cole https://samidigi-hub.github.io/familia-forte/ e salve.
+O sistema confere se o site está ligado ao back-end certo.
+A partir daí, todos os links de cadastro gerados abrem no SITE.
+
+Links antigos do Google (…/exec?c=CODIGO) continuam funcionando:
+eles levam automaticamente para o site.
+
+Sistema Família Forte — Desenvolvido por SAMIDIGI · WhatsApp +55 (97) 98101-4086
